@@ -49,15 +49,22 @@ class SigrokCLIAgent:
         try:
             result = self._run_sigrok_cli(["--list-devices"])
             devices = []
-            # Parse output (simplified for example)
+            # Parse output
             for line in result.stdout.splitlines():
-                if "ID:" in line:
-                    device_id = line.split("ID:")[1].strip().split(" ")[0]
-                    name = line.split("ID:")[1].strip().split("(", 1)[1].split(")", 1)[0].strip()
-                    devices.append({"id": device_id, "name": name})
+                if "ID:" in line and "-" in line and "(" in line:
+                    try:
+                        id_part, name_part = line.split('-', 1)
+                        device_id = id_part.replace("ID:", "").strip()
+                        name = name_part.split('(')[0].strip()
+                        devices.append({"id": device_id, "name": name})
+                    except (ValueError, IndexError):
+                        logger.warning(f"Could not parse device line: {line}")
+                        continue
             return self._create_success_response("list_devices", {"devices": devices}, "Apparaten succesvol opgehaald.")
+        except subprocess.CalledProcessError as e:
+            return self._create_error_response("list_devices", "CLI_ERROR", f"Sigrok-CLI command failed: {e.stderr.strip()}")
         except Exception as e:
-            return self._create_error_response("list_devices", "CLI_ERROR", str(e))
+            return self._create_error_response("list_devices", "CLI_ERROR", f"An unexpected error occurred: {str(e)}")
 
     def _acquire_data(self, params: dict) -> dict:
         device_id = params.get("device_id")
@@ -77,8 +84,10 @@ class SigrokCLIAgent:
                 "-o", output_file
             ])
             return self._create_success_response("acquire_data", {"captured_file_path": output_file}, "Data succesvol vastgelegd.")
+        except subprocess.CalledProcessError as e:
+            return self._create_error_response("acquire_data", "CLI_ERROR", f"Sigrok-CLI command failed: {e.stderr.strip()}")
         except Exception as e:
-            return self._create_error_response("acquire_data", "CLI_ERROR", str(e))
+            return self._create_error_response("acquire_data", "CLI_ERROR", f"An unexpected error occurred: {str(e)}")
 
     def _analyze_signal(self, params: dict) -> dict:
         input_file = params.get("input_file_path")
@@ -100,8 +109,10 @@ class SigrokCLIAgent:
                 if "decoded:" in line:
                     decoded_messages.append({"message": line.strip()}) # Placeholder
             return self._create_success_response("analyze_signal", {"protocol": analyzer_name, "decoded_messages": decoded_messages}, "Signaal succesvol geanalyseerd.")
+        except subprocess.CalledProcessError as e:
+            return self._create_error_response("analyze_signal", "CLI_ERROR", f"Sigrok-CLI command failed: {e.stderr.strip()}")
         except Exception as e:
-            return self._create_error_response("analyze_signal", "CLI_ERROR", str(e))
+            return self._create_error_response("analyze_signal", "CLI_ERROR", f"An unexpected error occurred: {str(e)}")
 
     def _export_data(self, params: dict) -> dict:
         input_file = params.get("input_file_path")
@@ -114,8 +125,10 @@ class SigrokCLIAgent:
         try:
             self._run_sigrok_cli(["--input-file", input_file, "--output-format", output_format, "-O", output_file])
             return self._create_success_response("export_data", {"exported_file_path": output_file}, "Data succesvol geëxporteerd.")
+        except subprocess.CalledProcessError as e:
+            return self._create_error_response("export_data", "CLI_ERROR", f"Sigrok-CLI command failed: {e.stderr.strip()}")
         except Exception as e:
-            return self._create_error_response("export_data", "CLI_ERROR", str(e))
+            return self._create_error_response("export_data", "CLI_ERROR", f"An unexpected error occurred: {str(e)}")
 
     def _create_success_response(self, cmd_name: str, data: dict, message: str) -> dict:
         return {
