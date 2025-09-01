@@ -31,7 +31,7 @@ class TestCodeAgent(unittest.TestCase):
         data = response.get("data", {})
         self.assertIn("generated_code", data)
         self.assertIn("# Generated python code for: a test function", data["generated_code"])
-        self.assertIn("print('Hello from generated code!')", data["generated_code"])
+        self.assertIn("print('Hello from simulated LLM!')", data["generated_code"])
 
     def test_unknown_command(self):
         """
