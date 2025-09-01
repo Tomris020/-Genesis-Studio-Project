@@ -4,18 +4,30 @@ Dit bestand houdt problemen en beslissingen bij die zijn uitgesteld voor latere 
 
 ---
 
-### 1. Gitignore voor `__pycache__`
+### Opgeloste punten
 
--   **Wat:** Het project mist een `.gitignore`-bestand om `__pycache__`-mappen te negeren.
--   **Waar:** Niet-gecommitte `__pycache__`-mappen in de project-root en de `tests/`-map.
--   **Wanneer:** Genoteerd op 2025-09-01 na de eerste commits en test-runs.
--   **Waarom:** Beslissing uitgesteld om eerst te focussen op andere ontwikkelstappen. Moet worden geïmplementeerd om de repository schoon te houden.
+-   **Gitignore voor `__pycache__`:** Opgelost op 2025-09-01. Een `.gitignore`-bestand is toegevoegd en `__pycache__`-mappen worden nu genegeerd.
+-   **Gecommit `.pyc`-bestand:** Opgelost op 2025-09-01. Het per ongeluk gecommitte `.pyc`-bestand is uit de Git-geschiedenis verwijderd.
 
 ---
 
-### 2. Gecommit `.pyc`-bestand
+### Nieuwe taken
 
--   **Wat:** Een gecompileerd Python-bestand (`.pyc`) is per ongeluk meegecommit.
--   **Waar:** `tests/__pycache__/test_code_agent.cpython-312.pyc` in commit `e6ccfdb`.
--   **Wanneer:** Genoteerd op 2025-09-01 na het committen van het eerste testbestand.
--   **Waarom:** Beslissing uitgesteld. Om dit op te lossen moet het bestand uit de Git-geschiedenis worden verwijderd en moet een `.gitignore` worden toegevoegd.
+### 1. Implementeer echte LLM-integratie in CodeAgent
+
+-   **Wat:** Vervang de gesimuleerde LLM-aanroepen in `code_agent.py` door daadwerkelijke API-aanroepen naar een externe Large Language Model (LLM) zoals DeepSeek Coder.
+-   **Waar:** `code_agent.py`, met name de `_call_llm_api` methode.
+-   **Waarom:** Om de kernfunctionaliteit van de CodeAgent te realiseren en van simulatie naar echte functionaliteit te gaan.
+-   **Status:** Gerefactored en voorbereid voor integratie.
+
+### 2. Verbeter intentieherkenning Orchestrator
+
+-   **Wat:** Vervang de eenvoudige keyword-matching in `orchestrator.py` door een geavanceerder Natural Language Processing (NLP) model of techniek voor intentieherkenning.
+-   **Waar:** `orchestrator.py`, met name de `process_user_request` methode.
+-   **Waarom:** Om de Orchestrator robuuster en intelligenter te maken in het begrijpen van complexe gebruikersverzoeken.
+
+### 3. Verfijn Master Supervisor analyse
+
+-   **Wat:** Verbeter de regelgebaseerde foutanalyse in `master_supervisor.py` met meer geavanceerde logica of machine learning-modellen.
+-   **Waar:** `master_supervisor.py`, met name de `_analyze_error` methode.
+-   **Waarom:** Om de foutafhandeling van het systeem intelligenter en proactiever te maken.
