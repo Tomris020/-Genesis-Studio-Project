@@ -20,3 +20,12 @@ This file logs significant events, changes, and decisions made during the develo
 -   **Reden:** De `replace` tool bleek te gevoelig voor exacte witruimte en verborgen tekens, waardoor automatische correctie niet mogelijk was.
 -   **Actie:** De gebruiker is gevraagd om de `IndentationError` handmatig te corrigeren door de `\`-gebaseerde lijnvoortzetting te vervangen door haakjes `()`.
 -   **Status:** Wacht op handmatige bevestiging van de gebruiker.
+
+---
+### 2025-09-01
+
+**Event:** Persistent IndentationError in `code_agent.py`
+
+-   **Wijziging:** Na handmatige pogingen van de gebruiker om de `IndentationError` in `code_agent.py` te corrigeren (specifiek in de `_call_llm_api` methode), blijft de fout bestaan.
+-   **Reden:** De exacte oorzaak van de aanhoudende inspringingsfout is onduidelijk, ondanks gedetailleerde instructies. De `replace` tool kan dit type fout niet oplossen.
+-   **Status:** Geblokkeerd op deze `IndentationError`. Verdere actie vereist om `code_agent.py` te repareren voordat tests kunnen slagen.
