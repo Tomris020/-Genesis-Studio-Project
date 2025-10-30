@@ -1,8 +1,85 @@
-<html>
-  <head>
-    <title>t</title>
-  </head>
-  <body>
-    <h1>-</h1>
-  </body>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genesis Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="studio-container">
+        <header id="main-header">
+            <h1>Soortgelijke Studio</h1>
+            <nav>
+                <a href="#">Projects</a>
+                <a href="#">Templates</a>
+                <a href="#">Deploy</a>
+                <a href="#">Settings</a>
+            </nav>
+            <div id="view-switcher">
+                <button id="code-view-btn" class="active">Code</button>
+                <button id="visual-view-btn">Visueel</button>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Linkerpaneel voor Workspace Tree en AI Model Hub -->
+            <aside id="left-panel">
+                <div id="workspace-tree">
+                    <h2>Workspace</h2>
+                    <ul class="file-tree">
+                        <li>&#128193; Project_1
+                            <ul>
+                                <li>&#128193; components</li>
+                                <li>&#128193; models</li>
+                                <li>&#128220; main.flow</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div id="ai-model-hub">
+                    <h2>AI Model Hub</h2>
+                    <div class="model-item">ChatGPT-4o</div>
+                    <div class="model-item">Llama3</div>
+                    <div class="model-item">Custom Fine-tuned</div>
+                </div>
+            </aside>
+
+            <!-- Centraal paneel voor code en output -->
+            <section id="center-panel">
+                <div id="center-panel-header">
+                    <h2>Output</h2>
+                </div>
+                <div id="output-area">
+                    <pre><code>// Gegenereerde code of analyse-resultaten verschijnen hier...</code></pre>
+                </div>
+            </section>
+
+            <!-- Rechterpaneel voor chat/interactie -->
+            <aside id="chat-panel">
+                <h2>Orchestrator Chat</h2>
+                <div id="chat-history">
+                    <div class="message system-message">Welkom bij Genesis Studio. Stel een vraag aan de Orchestrator.</div>
+                </div>
+                <div id="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Vraag de Orchestrator...">
+                    <button id="send-button">Send</button>
+                </div>
+            </aside>
+        </main>
+
+        <footer id="terminal-panel">
+            <div id="terminal-tabs">
+                <button class="terminal-tab active">Bash</button>
+                <button class="terminal-tab">Logs</button>
+                <button class="terminal-tab">Git</button>
+            </div>
+            <div id="terminal-content">
+                <pre><code>user@genesis-studio:~$ </code></pre>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
