@@ -1,0 +1,280 @@
+/* Algemene Styling */
+:root {
+    --bg-color: #1e1e1e;
+    --primary-panel-bg: #2d2d2d;
+    --secondary-panel-bg: #252526;
+    --header-footer-bg: #333333;
+    --text-color: #d4d4d4;
+    --accent-color: #007acc;
+    --green-light: #4caf50;
+    --grey-light: #888888;
+    --border-color: #444444;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Hoofdcontainer */
+#studio-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header */
+#main-header {
+    background-color: var(--header-footer-bg);
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+#main-header h1 {
+    font-size: 1.2em;
+    margin-right: 30px;
+}
+
+#view-switcher {
+    margin-left: auto;
+    background-color: var(--primary-panel-bg);
+    border-radius: 6px;
+    padding: 2px;
+}
+
+#view-switcher button {
+    background-color: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 5px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#view-switcher button.active {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+#main-header nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 10px 15px;
+    display: inline-block;
+}
+
+#main-header nav a:hover {
+    background-color: var(--accent-color);
+}
+
+/* Hoofdcontent Area */
+#main-content {
+    display: flex;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+/* Panelen */
+#left-panel, #chat-panel {
+    width: 250px;
+    background-color: var(--secondary-panel-bg);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#left-panel {
+    padding: 0;
+}
+
+#chat-panel {
+    padding: 15px;
+    border-right: none;
+    border-left: 1px solid var(--border-color);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* Linkerpaneel Specifiek */
+#workspace-tree {
+    padding: 15px;
+    height: 60%;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.file-tree {
+    list-style: none;
+    padding-left: 10px;
+}
+
+.file-tree ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.file-tree li {
+    padding: 2px 0;
+}
+
+#ai-model-hub {
+    padding: 15px;
+    height: 40%;
+    overflow-y: auto;
+}
+
+.model-item {
+    background-color: var(--primary-panel-bg);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+}
+
+/* Center Paneel */
+#center-panel {
+    flex-grow: 1;
+    background-color: var(--primary-panel-bg);
+    display: flex;
+    flex-direction: column;
+}
+
+#center-panel-header {
+    padding: 10px 15px;
+    background-color: var(--header-footer-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+#center-panel-header h2 {
+    margin: 0;
+    font-size: 1em;
+    border: none;
+    color: var(--text-color);
+}
+
+#output-area {
+    padding: 20px;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+#output-area pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+#visual-workspace {
+    flex-grow: 1;
+    position: relative;
+    background-color: var(--primary-panel-bg);
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Chat Paneel Specifiek */
+#chat-history {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.message {
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.system-message {
+    background-color: #3b3b3b;
+    color: #cccccc;
+}
+
+.user-message {
+    text-align: right;
+    background-color: var(--accent-color);
+    color: white;
+}
+
+#chat-input-area {
+    display: flex;
+}
+
+#chat-input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: #3c3c3c;
+    color: var(--text-color);
+    border-radius: 4px 0 0 4px;
+}
+
+#send-button {
+    padding: 10px 15px;
+    border: 1px solid var(--accent-color);
+    background-color: var(--accent-color);
+    color: white;
+    cursor: pointer;
+    border-radius: 0 4px 4px 0;
+}
+
+#send-button:hover {
+    opacity: 0.9;
+}
+
+
+/* Terminal Paneel (Footer) */
+#terminal-panel {
+    background-color: var(--secondary-panel-bg);
+    border-top: 1px solid var(--border-color);
+    height: 200px; /* Vaste hoogte voor de terminal */
+    display: flex;
+    flex-direction: column;
+}
+
+#terminal-tabs {
+    background-color: var(--header-footer-bg);
+    padding: 0 10px;
+}
+
+.terminal-tab {
+    background-color: transparent;
+    border: none;
+    color: var(--grey-light);
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.terminal-tab.active {
+    color: var(--text-color);
+    border-bottom-color: var(--accent-color);
+}
+
+#terminal-content {
+    padding: 15px;
+    overflow-y: auto;
+    flex-grow: 1;
+    font-family: "Courier New", Courier, monospace;
+}
+
+#terminal-content pre {
+    margin: 0;
+}
